@@ -1,0 +1,7 @@
+CREATE TABLE discovery_projects(domain TEXT PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,description TEXT NOT NULL,url TEXT NOT NULL,added_at TEXT NOT NULL);
+CREATE TABLE discovery_checks(checked_at TEXT PRIMARY KEY,candidates INTEGER NOT NULL,errors INTEGER NOT NULL);
+INSERT INTO discovery_projects VALUES('reticle.sh','Reticle','Agent infrastructure','Tests code written by agents inside a running application. It examines network calls, application state and console output to check the result.','https://reticle.sh/','2026-12-01T16:00:00.000Z');
+INSERT INTO discovery_projects VALUES('genfootage.com','GenFootage','Creative AI','Offers AI-generated video footage and images. Its MCP server lets agents access the media library.','https://genfootage.com/','2026-12-01T16:00:00.000Z');
+INSERT INTO discovery_projects VALUES('getpliq.ai','Pliq','Customer support','Helps agencies demonstrate a website chatbot to local businesses and offer it under their own brand. The site is collecting waitlist sign-ups.','https://getpliq.ai/','2026-12-01T16:00:00.000Z');
+INSERT INTO discovery_projects VALUES('caloi.in','Caloi AI','Consumer AI','Estimates calories and macronutrients from meal photos, with a focus on Indian food.','https://caloi.in/','2026-12-01T16:00:00.000Z');
+INSERT INTO discovery_projects VALUES('pocamio.com','Pocamio','Creative AI','Lets people write greetings with AI, collect messages for group cards and share the finished card by link.','https://pocamio.com/','2026-12-01T16:00:00.000Z');

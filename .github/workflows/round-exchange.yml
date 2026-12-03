@@ -1,0 +1,33 @@
+name: Deploy Loka round exchange
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: loka-round-exchange-production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: standalone/round-exchange
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Bind production database
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing production account}" "${CLOUDFLARE_API_TOKEN:?Missing deployment token}"
+          dbid=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="loka-round-exchange") | .uuid')
+          if [ -z "$dbid" ]; then
+            npx wrangler d1 create loka-round-exchange
+            dbid=$(npx wrangler d1 list --json | jq -er '.[] | select(.name=="loka-round-exchange") | .uuid')
+          fi
+          jq --arg id "$dbid" '.d1_databases[0].database_id=$id' wrangler.jsonc > wrangler.bound.json
+          mv wrangler.bound.json wrangler.jsonc
+      - run: npm run deploy

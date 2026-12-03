@@ -1,0 +1,2 @@
+CREATE TABLE sale_pages(id TEXT PRIMARY KEY,owner TEXT NOT NULL,workspace_key TEXT NOT NULL,name TEXT NOT NULL,sector TEXT NOT NULL,description TEXT NOT NULL,mrr REAL NOT NULL,asking REAL NOT NULL,margin REAL NOT NULL,active INTEGER NOT NULL DEFAULT 1,UNIQUE(owner,workspace_key));
+CREATE TABLE sale_inquiries(id TEXT PRIMARY KEY,listing TEXT NOT NULL REFERENCES sale_pages(id),buyer TEXT NOT NULL,email TEXT NOT NULL,message TEXT NOT NULL,created TEXT NOT NULL, UNIQUE(listing,buyer));
